@@ -1,0 +1,10 @@
+api/.env
+api/node_modules/
+api/dist/
+
+# Environment secrets
+api/.env
+
+# Dependencies and build output
+api/node_modules/
+api/dist/
