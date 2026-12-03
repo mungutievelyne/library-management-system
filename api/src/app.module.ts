@@ -6,6 +6,7 @@ import { AppService } from './app.service';
 import { GenresModule } from './genres/genres.module';
 import { BooksModule } from './books/books.module';
 import { AuthModule } from './auth/auth.module';
+import { BorrowRequestsModule } from './borrow-requests/borrow-requests.module';
 
 @Module({
   imports: [
@@ -13,6 +14,7 @@ import { AuthModule } from './auth/auth.module';
     AuthModule,
     GenresModule,
     BooksModule,
+    BorrowRequestsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
