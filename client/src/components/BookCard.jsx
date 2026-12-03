@@ -1,6 +1,20 @@
+
 import { Link } from 'react-router-dom';
+import { useReadingList } from '../context/ReadingListContext';
 
 function BookCard({ book }) {
+  const { readingList, addBook, removeBook } = useReadingList();
+
+  const isAdded = readingList.some((item) => item.id === book.id);
+
+  function handleReadingList() {
+    if (isAdded) {
+      removeBook(book.id);
+    } else {
+      addBook(book);
+    }
+  }
+
   return (
     <article className="book-card">
       <div className="book-cover">
@@ -29,6 +43,14 @@ function BookCard({ book }) {
             View details →
           </Link>
         </div>
+
+        <button
+          type="button"
+          className="reading-list-button"
+          onClick={handleReadingList}
+        >
+          {isAdded ? '✓ Remove from list' : '+ Add to reading list'}
+        </button>
       </div>
     </article>
   );

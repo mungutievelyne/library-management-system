@@ -1,6 +1,13 @@
+
 import { Link, Route, Routes } from 'react-router-dom';
 import HomePage from './pages/HomePage';
 import BookDetail from './pages/BookDetail';
+import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
+import SpaceBookingPage from './pages/SpaceBookingPage';
+import Navbar from './components/Navbar';
+import ProtectedRoute from './components/ProtectedRoute';
+import { ReadingListProvider } from './context/ReadingListContext';
 import './App.css';
 
 function NotFound() {
@@ -15,28 +22,33 @@ function NotFound() {
 
 function App() {
   return (
-    <div className="app">
-      <header className="site-header">
-        <Link to="/" className="brand">
-          <span className="brand-icon">S</span>
-          <span>StudyMate</span>
-        </Link>
+    <ReadingListProvider>
+      <div className="app">
+        <Navbar />
 
-        <nav>
-          <Link to="/">Explore Books</Link>
-        </nav>
-      </header>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/books/:id" element={<BookDetail />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
 
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/books/:id" element={<BookDetail />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+          <Route
+            path="/spaces/book"
+            element={
+              <ProtectedRoute>
+                <SpaceBookingPage />
+              </ProtectedRoute>
+            }
+          />
 
-      <footer className="site-footer">
-        <p>StudyMate Library · Discover your next great read.</p>
-      </footer>
-    </div>
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+
+        <footer className="site-footer">
+          <p>StudyMate Library · Discover your next great read.</p>
+        </footer>
+      </div>
+    </ReadingListProvider>
   );
 }
 
